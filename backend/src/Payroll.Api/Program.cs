@@ -22,6 +22,11 @@ builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
+// Swagger UI for trying the API in the browser: http://localhost:5083/swagger
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+    options.SwaggerDoc("v1", new() { Title = "Payroll Run API", Version = "v1" }));
+
 // frontend runs as a separate site (http://localhost:5500), so allow it here
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(options =>
@@ -45,7 +50,12 @@ if (app.Configuration.GetValue<bool>("Database:InitializeOnStartup"))
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
-if (!app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+else
 {
     app.UseHsts();
     app.UseHttpsRedirection();

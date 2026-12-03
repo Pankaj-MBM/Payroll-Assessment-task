@@ -44,7 +44,7 @@ cd backend/src/Payroll.Api
 dotnet run
 ```
 
-It starts on http://localhost:5083. On the first run it creates the `PayrollDb` database and runs the schema, procedures and seed scripts, so you don't have to set anything up by hand. To check it's up, open http://localhost:5083/api/employees.
+It starts on http://localhost:5083. On the first run it creates the `PayrollDb` database and runs the schema, procedures and seed scripts, so you don't have to set anything up by hand. To check it's up, open http://localhost:5083/api/employees, or use Swagger at http://localhost:5083/swagger (only in Development; Visual Studio opens it on F5).
 
 **Frontend** (in another terminal)
 
@@ -140,7 +140,7 @@ The "can't edit after finalising" rule is enforced in the database with INSTEAD 
 | GET | `/api/payroll/{runId}/slip/{employeeId}` | 200 with the payslip, or 404 |
 | GET | `/api/payroll/{month}/{year}/preview` | extra one I added: same calculation, nothing saved. The UI uses it |
 
-Every line has `employeeId, name, basicSalary, workingDays, daysPresent, grossPay, pfDeduction, professionalTax, netPay`, plus `employeeCode` and `department`. Errors come back as ProblemDetails. `Payroll.Api.http` has ready-made requests for all endpoints if you use VS / Rider / the VS Code REST client.
+Every line has `employeeId, name, basicSalary, workingDays, daysPresent, grossPay, pfDeduction, professionalTax, netPay`, plus `employeeCode` and `department`. Errors come back as ProblemDetails. To try the endpoints you can use Swagger UI (`/swagger`), or `Payroll.Api.http`, which has ready-made requests for VS / Rider / the VS Code REST client.
 
 I did all four bonus items: 409 on a duplicate run, unit tests for the net pay logic, pagination on GET payroll, and the printable payslip.
 
