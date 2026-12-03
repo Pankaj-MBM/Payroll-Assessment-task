@@ -11,11 +11,42 @@ Stack I used:
 - Plain HTML / CSS / JS for the frontend (no framework, no npm packages)
 - xUnit for tests
 
+## Screenshots
+
+**Preview before running.** The numbers are calculated from attendance, but nothing is saved yet.
+
+![Payroll preview for December, before running](docs/screenshots/01-payroll-preview.png)
+
+**Confirm step.** HR has to confirm once more, because a finalised run can't be undone.
+
+![Confirm payroll run dialog](docs/screenshots/02-confirm-run.png)
+
+**After running.** The run is locked and every row gets a Payslip link.
+
+![Finalised payroll with payslip links](docs/screenshots/03-payroll-finalised.png)
+
+**Payslip.** A4 layout, ready for Print / Save as PDF.
+
+![Payslip for Ravi Sharma](docs/screenshots/04-payslip.png)
+
+**Missing attendance.** One employee has no attendance for November, so the Run button is disabled and the page says who is missing.
+
+![November blocked because of missing attendance](docs/screenshots/05-missing-attendance.png)
+
+**Swagger and mobile view**
+
+<p>
+  <img src="docs/screenshots/06-swagger.png" alt="Swagger UI with all five endpoints" width="62%">
+  &nbsp;
+  <img src="docs/screenshots/07-mobile.png" alt="Payroll page on a phone" width="30%">
+</p>
+
 ## Folder structure
 
 ```
 PayrollRun/
 ├── database/            SQL scripts, run in the order of the file number
+├── docs/screenshots/    the images used in this README
 ├── backend/
 │   ├── src/
 │   │   ├── Payroll.Api        controllers, global error handler, Program.cs
