@@ -1,0 +1,13 @@
+{
+  "name": "payroll-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static HTML/JS frontend for the Payroll Run API. No build step, no dependencies.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

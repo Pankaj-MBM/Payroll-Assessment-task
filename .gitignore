@@ -1,0 +1,15 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+.vs/
+
+# Node
+node_modules/
+
+# Editors / OS
+.idea/
+.DS_Store
+Thumbs.db

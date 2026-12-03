@@ -1,0 +1,67 @@
+/* Payslip page - plain bordered layout, uses the theme variables from styles.css */
+
+/* page column is as wide as an A4 sheet, so the breadcrumb lines up with it */
+.page--narrow { max-width: calc(210mm + 40px); }
+
+/* the slip is an A4 sheet (210 x 297 mm); aspect-ratio only sets a minimum height, long content still grows */
+.slip {
+  --line: #9aa5b1;
+  display: flex; flex-direction: column;
+  width: 100%; max-width: 210mm; aspect-ratio: 210 / 297; margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 18px rgb(16 24 40 / 0.1);
+  padding: 20px 16px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* loading placeholder */
+.slip--loading { display: grid; gap: 14px; align-content: start; }
+
+.slip-head { text-align: center; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 2px solid var(--text); }
+.slip-head__company { font-size: 22px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary); }
+.slip-head__address { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+.slip-head__title { margin-top: 8px; font-size: 15px; font-weight: 600; }
+
+.slip-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.slip-table th, .slip-table td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+.slip-table tbody th { font-weight: 400; color: var(--text-muted); }
+.slip-table td { font-weight: 600; }
+.slip-table .num { text-align: right; white-space: nowrap; }
+
+.slip-table--pay { table-layout: fixed; }
+.slip-table--pay td { font-weight: 400; }
+.slip-table--pay tbody th { color: var(--text); }
+.slip-table--pay thead th { background: var(--surface-alt); font-weight: 700; }
+.slip-table--pay tfoot th, .slip-table--pay tfoot td { background: var(--surface-alt); font-weight: 700; }
+
+.slip-net { border: 1px solid var(--line); padding: 10px 12px; }
+.slip-net__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px; font-weight: 700; }
+.slip-net__words { margin-top: 4px; color: var(--text-muted); font-size: 12.5px; }
+
+/* margin-top: auto keeps the footer at the bottom of the sheet */
+.slip-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px;
+  margin-top: auto; padding-top: 20px; font-size: 12px; color: var(--text-muted);
+}
+
+/* phones: details table becomes label / value pairs, pay table gets tighter */
+@media (max-width: 560px) {
+  .slip-table--details tr { display: grid; grid-template-columns: 45% 55%; }
+  .slip-table--details th, .slip-table--details td { border-top: 0; }
+  .slip-table--details tr:first-child > :nth-child(-n+2) { border-top: 1px solid var(--line); }
+  .slip { padding: 16px 12px; }
+  .slip-table--pay { table-layout: auto; font-size: 12px; }
+  .slip-table--pay th, .slip-table--pay td { padding: 6px 5px; overflow-wrap: anywhere; }
+  .slip-table--pay .num { overflow-wrap: normal; }
+}
+
+@media (min-width: 640px) {
+  .slip { padding: 15mm 14mm; }
+}
+
+/* printable area is A4 minus the 12mm @page margin (styles.css); the sheet keeps the A4 ratio inside it */
+@media print {
+  .slip { max-width: none; box-shadow: none; padding: 12mm 10mm; }
+}

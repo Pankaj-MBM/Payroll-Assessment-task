@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payslip · Payroll Management</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/payslip.css">
+  <script type="module" src="js/payslip.js"></script>
+</head>
+<body>
+  <header class="appbar no-print">
+    <div class="appbar__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">₹</span>
+        <span class="brand__text">Payroll Management</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page page--narrow">
+    <div class="page-header no-print">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a id="back-link" href="index.html">Payroll Run</a></li>
+          <li aria-current="page">Payslip</li>
+        </ol>
+      </nav>
+      <button type="button" id="print-button" class="btn btn--primary" disabled>Print / Save as PDF</button>
+    </div>
+
+    <div id="payslip" aria-live="polite" aria-busy="true">
+      <div class="slip slip--loading">
+        <span class="skeleton skeleton--title"></span>
+        <span class="skeleton"></span>
+        <span class="skeleton"></span>
+        <span class="skeleton"></span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
